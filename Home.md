@@ -1053,26 +1053,16 @@
                                             <img src="photos/${match.name}/${i+1}.jpg" alt="${match.name} photo ${i+1}" onerror="if (!this.dataset.jpegTried) { this.src=this.src.replace(/\\.jpg$/i, '.jpeg'); this.dataset.jpegTried='1'; } else if (!this.dataset.jpgTried) { this.src=this.src.replace(/\\.jpeg$/i, '.jpg'); this.dataset.jpgTried='1'; }" style="max-width:100%; max-height:280px; border-radius:16px; border:3px solid; border-color:inherit; box-shadow:0 4px 15px rgba(0,0,0,0.2);" />
                                         </div>
                                     `).join('')}
-                                    <button class="person-prev-next person-prev" onclick="changePersonSlide(this, -1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%);">❮</button>
-                                    <button class="person-prev-next person-next" onclick="changePersonSlide(this, 1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%);">❯</button>
+                                    <button class="person-prev-next person-prev" type="button" onclick="window.changePersonSlide && window.changePersonSlide(this, -1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%);">❮</button>
+                                    <button class="person-prev-next person-next" type="button" onclick="window.changePersonSlide && window.changePersonSlide(this, 1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%);">❯</button>
                                     <div class="person-slideshow-controls" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:8px;">
                                         ${Array.from({length: photoCount}).map((_, i) => `
-                                            <span class="person-dot${i === 0 ? ' active' : ''}" onclick="currentPersonSlide(this, ${i+1})" style="width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.5); border:2px solid rgba(255,107,53,0.8); cursor:pointer; margin:0 2px; display:inline-block;"></span>
+                                            <span class="person-dot${i === 0 ? ' active' : ''}" onclick="window.currentPersonSlide && window.currentPersonSlide(this, ${i+1})" style="width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.5); border:2px solid rgba(255,107,53,0.8); cursor:pointer; margin:0 2px; display:inline-block;"></span>
                                         `).join('')}
                                     </div>
                                 </div>
                             </div>
                         `;
-                        // Ensure only the first slide is visible on creation
-                        setTimeout(() => {
-                            const container = document.querySelectorAll('.person-slideshow-container');
-                            container.forEach(slideshow => {
-                                const slides = Array.from(slideshow.querySelectorAll('.person-slide'));
-                                slides.forEach((slide, idx) => {
-                                    slide.style.display = idx === 0 ? 'flex' : 'none';
-                                });
-                            });
-                        }, 0);
                     } else {
                         slideshowHTML = `
                             <div class="photo-placeholder ${color}-photo-placeholder">
@@ -1122,7 +1112,7 @@
                 }).join('');
             } else {
         // Per-person slideshow logic (show only one photo at a time)
-        function changePersonSlide(btn, n) {
+        window.changePersonSlide = function(btn, n) {
             const container = btn.closest('.person-slideshow-container');
             if (!container) return;
             const slides = Array.from(container.querySelectorAll('.person-slide'));
@@ -1137,7 +1127,7 @@
             slides[next].style.display = 'flex';
         }
 
-        function currentPersonSlide(dot, n) {
+        window.currentPersonSlide = function(dot, n) {
             const container = dot.closest('.person-slideshow-container');
             if (!container) return;
             const slides = Array.from(container.querySelectorAll('.person-slide'));
