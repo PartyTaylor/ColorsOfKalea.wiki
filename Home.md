@@ -967,7 +967,7 @@
             },
             {
                 name: "Dave",
-                color: "blue",
+                color: "yellow",
                 photo: "photos/Dave/1.jpg",
                 message: "You are the best! Love, Taylor ❤️"
             },
@@ -1011,7 +1011,7 @@
 
             // Fetch messages if they are .txt files
             const messagePromises = filtered.map(async (match) => {
-                if (typeof match.message === 'string' && match.message.endsWith('.txt')) {
+                if (typeof match.message === 'string') {
                     try {
                         const response = await fetch(match.message);
                         if (response.ok) {
@@ -1047,7 +1047,7 @@
                                 <div class="message-section ${color}-message-section">
                                     <div class="message-content">
                                         <h3 class="message-title">${colorData.messageIcon} A Special Message from ${match.name}</h3>
-                                        <pre class="message-text ${color}-message-text" style="white-space: pre-wrap; background: none; border: none; font-family: inherit; font-size: inherit; color: inherit; margin: 0; padding: 0;">${messageContent}</pre>
+                                        <span class="message-text ${color}-message-text" style="white-space: pre-wrap; border: none; font-family: inherit; font-size: inherit; margin: 0; padding: 0;">${messageContent}</span>
                                         <div class="message-signature">
                                             <p>With all our love,</p>
                                             <p style="font-weight: bold; margin-top: 5px;" class="${color}-signature">Your Amazing Friends & Family ${colorData.signatureIcon}</p>
@@ -1063,7 +1063,7 @@
                                 <div class="message-section ${color}-message-section">
                                     <div class="message-content">
                                         <h3 class="message-title">${colorData.messageIcon} A Special Message from ${match.name}</h3>
-                                        <pre class="message-text ${color}-message-text" style="white-space: pre-wrap; background: none; border: none; font-family: inherit; font-size: inherit; color: inherit; margin: 0; padding: 0;">${messageContent}</pre>
+                                        <span class="message-text ${color}-message-text" style="white-space: pre-wrap; border: none; font-family: inherit; font-size: inherit; margin: 0; padding: 0;">${messageContent}</span>
                                         <div class="message-signature">
                                             <p>With all our love,</p>
                                             <p style="font-weight: bold; margin-top: 5px;" class="${color}-signature">Your Amazing Friends & Family ${colorData.signatureIcon}</p>
