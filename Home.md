@@ -127,20 +127,22 @@
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(255, 107, 53, 0.1);
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .slide img {
             max-width: 100%;
             max-height: 100%;
-            width: 100%;
-            height: 100%;
+            width: auto !important;
+            height: auto !important;
             object-fit: contain;
             border-radius: 12px;
             border: 3px solid #FF6B35;
             box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
             display: block;
-            margin-left: auto;
-            margin-right: auto;
+            margin: auto;
             transition: width 0.4s, height 0.4s;
         }
 
