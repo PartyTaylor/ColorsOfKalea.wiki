@@ -1081,9 +1081,13 @@
                                 <div class="person-slideshow-container" style="width:100%; position:relative; min-height:200px; border:2px solid #FF6B35; background:rgba(255,255,255,0.15); border-radius:12px;">
                                     ${Array.from({length: photoCount}).map((_, i) => `
                                         <div class="person-slide${i === 0 ? ' active' : ''}" style="display:${i === 0 ? 'flex' : 'none'}; align-items:center; justify-content:center; width:100%; height:auto; min-height:180px;">
-                                            <img src="photos/${match.name}/${i+1}.jpg" alt="${match.name} photo ${i+1}" style="max-width:100%; max-height:180px; border-radius:16px; border:3px solid; border-color:inherit; box-shadow:0 4px 15px rgba(0,0,0,0.2); background:#fff;"
-                                                onerror="if (!this.dataset.jpegTried) { this.src=this.src.replace(/\\.jpg$/i, '.jpeg'); this.dataset.jpegTried='1'; } else if (!this.dataset.jpgTried) { this.src=this.src.replace(/\\.jpeg$/i, '.jpg'); this.dataset.jpgTried='1'; } else { this.style.display='none'; var msg=document.createElement('div'); msg.style.color='red'; msg.style.fontSize='1rem'; msg.style.textAlign='center'; msg.innerText='Image not found: photos/${match.name}/${i+1}.jpg'; this.parentNode.appendChild(msg); }"
-                                            />
+                                            <div style="width:100%; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                                                <img src="photos/${match.name}/${i+1}.jpg" alt="${match.name} photo ${i+1}"
+                                                    style="max-width:100%; max-height:180px; border-radius:16px; border:3px solid; border-color:inherit; box-shadow:0 4px 15px rgba(0,0,0,0.2); background:#fff;"
+                                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                                />
+                                                <div style="display:none; color:red; font-size:1rem; text-align:center; padding:10px;">Image not found: photos/${match.name}/${i+1}.jpg</div>
+                                            </div>
                                         </div>
                                     `).join('')}
                                     <button class="person-prev-next person-prev" type="button" onclick="window.changePersonSlide && window.changePersonSlide(this, -1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%);">❮</button>
